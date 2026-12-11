@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { GoogleSignInButton } from '@/features/auth/google'
 import { isProviderEnabled, startSocialLogin, type RedirectProvider } from '../model/socialAuth'
 
@@ -55,6 +56,10 @@ export const SocialSignInButtons = ({ redirectTo = '/' }: SocialSignInButtonsPro
           {pending === id ? 'Redirecting…' : label}
         </button>
       ))}
+      <p className="text-center text-xs text-gray-500">
+        By continuing you agree to our{' '}
+        <Link href="/privacy" className="underline hover:text-orange-500">Privacy Policy</Link>.
+      </p>
     </div>
   )
 }
