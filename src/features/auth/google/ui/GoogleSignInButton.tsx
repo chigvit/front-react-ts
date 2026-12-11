@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { userApi } from '@/entities/user/api/userApi'
 import { useAuthStore } from '@/entities/user/model/userStore'
+import { safeRedirect, saveSession, socialErrorMessage } from '@/features/auth/social/model/socialAuth'
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
 
@@ -29,14 +30,11 @@ export const GoogleSignInButton = ({ redirectTo = '/' }: GoogleSignInButtonProps
       callback: async (response: { credential: string }) => {
         setError(null)
         try {
-          const authData = await userApi.oauthLoginGoogle(response.credential)
-          localStorage.setItem('access_token', authData.accessToken)
-          localStorage.setItem('refresh_token', authData.refreshToken)
-          const profile = await userApi.getProfile(authData.accessToken)
-          setAuth(profile, authData.accessToken, authData.refreshToken)
-          router.push(redirectTo)
-        } catch {
-          setError('Google sign-in failed. Please try again.')
+          const authData = await userApi.oauthLogin('google', response.credential)
+          await saveSession(authData, setAuth)
+          router.push(safeRedirect(redirectTo))
+        } catch (err) {
+          setError(socialErrorMessage(err))
         }
       },
     })

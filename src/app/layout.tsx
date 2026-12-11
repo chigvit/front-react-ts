@@ -6,6 +6,7 @@ import { Header } from '@/widgets/header/ui/Header'
 import { Footer } from '@/widgets/footer/ui/Footer'
 import { SupportChatWidget } from '@/widgets/support-chat/ui/SupportChatWidget'
 import { RegisterServiceWorker } from './register-sw'
+import { InstallAppBanner } from '@/features/pwa-install/ui/InstallAppBanner'
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'] })
 const notoKR = Noto_Sans_KR({ 
@@ -56,6 +57,7 @@ export default function RootLayout({
             <Footer />
           </div>
           <SupportChatWidget />
+          <InstallAppBanner />
         </Providers>
       </body>
     </html>

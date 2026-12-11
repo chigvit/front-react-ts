@@ -10,7 +10,7 @@ import { Input } from '@/shared/ui/Input'
 import { useRouter } from 'next/navigation'
 import { userApi } from '@/entities/user/api/userApi'
 import { useAuthStore } from '@/entities/user/model/userStore'
-import { GoogleSignInButton } from '@/features/auth/google'
+import { SocialSignInButtons } from '@/features/auth/social'
 
 const schema = z.object({
   email: z.string().email('Invalid email format'),
@@ -117,7 +117,7 @@ export const LoginForm = ({ redirectTo = '/' }: LoginFormProps) => {
         <div className="h-px flex-1 bg-gray-200" />
       </div>
 
-      <GoogleSignInButton redirectTo={redirectTo} />
+      <SocialSignInButtons redirectTo={redirectTo} />
     </form>
   )
 }

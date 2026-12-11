@@ -19,6 +19,7 @@ type FormData = z.infer<typeof schema>
 export default function ForgotPasswordPage() {
   const [sent, setSent] = useState(false)
   const [isOAuthOnly, setIsOAuthOnly] = useState(false)
+  const [oauthProvider, setOAuthProvider] = useState('Google')
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -32,6 +33,8 @@ export default function ForgotPasswordPage() {
     try {
       const res = await apiClient.post('/api/v1/auth/forgot-password', { email: data.email })
       setIsOAuthOnly(!!res.data.is_oauth_only)
+      const via = /signs in with (.+)$/.exec(res.data.message ?? '')?.[1]
+      setOAuthProvider(via && via !== 'a social account' ? via : 'Google, Facebook or Microsoft')
       setSent(true)
     } catch {
       setError('Failed to send reset email. Please try again.')
@@ -48,9 +51,9 @@ export default function ForgotPasswordPage() {
             {isOAuthOnly ? (
               <>
                 <div className="mb-4 text-5xl">🔑</div>
-                <h1 className="mb-2 text-2xl font-bold text-gray-800">This account uses Google</h1>
+                <h1 className="mb-2 text-2xl font-bold text-gray-800">This account uses {oauthProvider}</h1>
                 <p className="mb-4 text-gray-600">
-                  This account signs in with Google, so it has no password to reset. Use the "Continue with Google" button on the login page instead.
+                  This account signs in with {oauthProvider}, so it has no password to reset. Use the &quot;Continue with {oauthProvider}&quot; button on the login page instead.
                 </p>
               </>
             ) : (

@@ -1,4 +1,5 @@
-const CACHE_NAME = 'masteronline-static-v1'
+const CACHE_NAME = 'masteronline-static-v2'
+const OFFLINE_URL = '/offline.html'
 
 // Only cache static, hashed build assets and icons — never API responses or
 // HTML pages, so users always see fresh data/auth state. This exists mainly
@@ -7,6 +8,9 @@ const CACHE_NAME = 'masteronline-static-v1'
 const CACHEABLE_PATH_PREFIXES = ['/_next/static/', '/icon-', '/apple-touch-icon']
 
 self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll([new Request(OFFLINE_URL, { cache: 'reload' }), '/icon-192.png']))
+  )
   self.skipWaiting()
 })
 
@@ -25,6 +29,14 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
+
+  // Сторінки завжди з мережі; без мережі — заглушка «немає з'єднання».
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request).catch(async () => (await caches.match(OFFLINE_URL)) ?? Response.error())
+    )
+    return
+  }
 
   const isCacheable = CACHEABLE_PATH_PREFIXES.some((p) => url.pathname.startsWith(p))
   if (!isCacheable) return

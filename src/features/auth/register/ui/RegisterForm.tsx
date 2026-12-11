@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
 import { useRegister } from '../model/useRegister'
-import { GoogleSignInButton } from '@/features/auth/google'
+import { SocialSignInButtons } from '@/features/auth/social'
 
 const schema = z.object({
   email: z
@@ -127,7 +127,7 @@ export const RegisterForm = () => {
         <div className="h-px flex-1 bg-gray-200" />
       </div>
 
-      <GoogleSignInButton />
+      <SocialSignInButtons />
     </form>
   )
 }

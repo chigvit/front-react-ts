@@ -51,8 +51,13 @@ export const userApi = {
     return res.data
   },
 
-  oauthLoginGoogle: async (idToken: string): Promise<AuthResponse> => {
-    const res = await apiClient.post('/api/v1/auth/oauth/google', { id_token: idToken })
+  // Google і Microsoft віддають id_token, Facebook — access token.
+  oauthLogin: async (
+    provider: 'google' | 'facebook' | 'microsoft',
+    token: string,
+  ): Promise<AuthResponse> => {
+    const body = provider === 'facebook' ? { access_token: token } : { id_token: token }
+    const res = await apiClient.post(`/api/v1/auth/oauth/${provider}`, body)
     return {
       accessToken: res.data.access_token,
       refreshToken: res.data.refresh_token,
