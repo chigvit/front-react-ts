@@ -81,7 +81,7 @@ export const RegisterForm = () => {
         label="Phone"
         type="tel"
         autoComplete="tel"
-        placeholder="+447911123456"
+        placeholder="e.g. +447911123456"
         error={errors.phone?.message}
         {...formRegister('phone')}
       />

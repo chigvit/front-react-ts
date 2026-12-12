@@ -156,7 +156,7 @@ export const GeneralTab = () => {
 
           <Input
             label="Phone"
-            placeholder="+447911123456"
+            placeholder="e.g. +447911123456"
             {...register('phone')}
           />
         </div>
