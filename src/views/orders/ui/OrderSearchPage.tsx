@@ -446,24 +446,8 @@ export const OrderSearchPage = () => {
                               <GoogleSignInButton onSuccess={handleGoogleSuccess} />
                               <div className="flex items-center gap-3 text-xs text-gray-400">
                                 <span className="h-px flex-1 bg-gray-200" />
-                                or
+                                {authMode === 'guest' ? 'or fill in the form' : 'or log in with email'}
                                 <span className="h-px flex-1 bg-gray-200" />
-                              </div>
-                              <div className="flex rounded-lg border border-gray-200 overflow-hidden">
-                                <button
-                                  type="button"
-                                  onClick={() => setAuthMode('guest')}
-                                  className={`flex-1 py-2 text-sm font-medium transition-colors ${authMode === 'guest' ? 'bg-orange-500 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
-                                >
-                                  New User
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setAuthMode('login')}
-                                  className={`flex-1 py-2 text-sm font-medium transition-colors ${authMode === 'login' ? 'bg-orange-500 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
-                                >
-                                  Already Have an Account
-                                </button>
                               </div>
 
                               {authMode === 'guest' ? (
@@ -479,6 +463,12 @@ export const OrderSearchPage = () => {
                                     <Button onClick={handleGuestSubmit} loading={isAuthPending} className="flex-1">Next →</Button>
                                     <Button variant="outline" onClick={closeAuthFlow}>Cancel</Button>
                                   </div>
+                                  <p className="text-sm text-gray-600">
+                                    Already registered?{' '}
+                                    <button type="button" onClick={() => { setAuthMode('login'); setAuthError(null) }} className="font-medium text-orange-600 hover:underline">
+                                      Log in
+                                    </button>
+                                  </p>
                                 </div>
                               ) : (
                                 <div className="flex flex-col gap-3">
@@ -489,6 +479,12 @@ export const OrderSearchPage = () => {
                                     <Button onClick={handleLoginSubmit} loading={isAuthPending} className="flex-1">Log In & Respond</Button>
                                     <Button variant="outline" onClick={closeAuthFlow}>Cancel</Button>
                                   </div>
+                                  <p className="text-sm text-gray-600">
+                                    New here?{' '}
+                                    <button type="button" onClick={() => { setAuthMode('guest'); setAuthError(null) }} className="font-medium text-orange-600 hover:underline">
+                                      Create an account
+                                    </button>
+                                  </p>
                                 </div>
                               )}
                             </div>
