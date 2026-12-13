@@ -95,7 +95,7 @@ export function InstallAppBanner() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icon-192.png" alt="" className="h-10 w-10 shrink-0 rounded-lg" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-gray-800">Get the Pop To The Work app</p>
+          <p className="text-sm font-semibold text-gray-800">Get the DeedUp app</p>
           {mode === 'ios' ? (
             <p className="mt-1 text-xs text-gray-600">
               Tap <ShareIcon /> <b>Share</b> in Safari, then <b>Add to Home Screen</b>.

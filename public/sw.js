@@ -1,4 +1,4 @@
-const CACHE_NAME = 'masteronline-static-v2'
+const CACHE_NAME = 'deedup-static-v3'
 const OFFLINE_URL = '/offline.html'
 
 // Only cache static, hashed build assets and icons — never API responses or

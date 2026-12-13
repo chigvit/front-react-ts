@@ -106,9 +106,9 @@ export const Header = () => {
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-1.5 sm:gap-2">
-          <span className="text-xl font-bold text-orange-500 sm:text-2xl">pop to the</span>
-          <span className="text-xl font-bold text-gray-800 sm:text-2xl">work</span>
+        <Link href="/" className="flex items-center">
+          <span className="text-xl font-bold text-orange-500 sm:text-2xl">deed</span>
+          <span className="text-xl font-bold text-gray-800 sm:text-2xl">up</span>
         </Link>
 
         {/* Nav */}

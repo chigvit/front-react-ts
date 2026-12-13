@@ -6,7 +6,7 @@ export const Footer = () => {
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <span className="text-lg font-bold text-orange-500">pop to the work</span>
+            <span className="text-lg font-bold text-orange-500">deedup</span>
             <p className="mt-2 text-sm text-gray-600">
               Online service booking platform
             </p>
@@ -32,7 +32,7 @@ export const Footer = () => {
         </div>
 
         <div className="mt-8 flex flex-col items-center gap-2 border-t border-gray-200 pt-4 text-sm text-gray-500 sm:flex-row sm:justify-between">
-          <span>© 2026 pop to the work. All rights reserved.</span>
+          <span>© 2026 DeedUp. All rights reserved.</span>
           <span className="flex gap-4">
             <Link href="/privacy" className="hover:text-orange-500">Privacy Policy</Link>
             <Link href="/data-deletion" className="hover:text-orange-500">Delete your data</Link>

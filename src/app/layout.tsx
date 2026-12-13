@@ -16,13 +16,13 @@ const notoKR = Noto_Sans_KR({
 })
 
 export const metadata: Metadata = {
-  title: 'Pop To The Work - Service Booking Platform',
+  title: 'DeedUp - Service Booking Platform',
   description: 'Find a master for any job',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Pop To The Work',
+    title: 'DeedUp',
   },
   icons: {
     icon: [

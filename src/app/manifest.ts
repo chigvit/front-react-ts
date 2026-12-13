@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Pop To The Work - Service Booking Platform',
-    short_name: 'Pop To The Work',
+    name: 'DeedUp - Service Booking Platform',
+    short_name: 'DeedUp',
     description: 'Find a master for any job',
     id: '/',
     start_url: '/',
