@@ -34,7 +34,7 @@ export default function ForgotPasswordPage() {
       const res = await apiClient.post('/api/v1/auth/forgot-password', { email: data.email })
       setIsOAuthOnly(!!res.data.is_oauth_only)
       const via = /signs in with (.+)$/.exec(res.data.message ?? '')?.[1]
-      setOAuthProvider(via && via !== 'a social account' ? via : 'Google, Facebook or Microsoft')
+      setOAuthProvider(via && via !== 'a social account' ? via : 'Google')
       setSent(true)
     } catch {
       setError('Failed to send reset email. Please try again.')

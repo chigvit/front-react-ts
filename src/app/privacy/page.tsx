@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <h2>Data we collect</h2>
       <ul>
         <li><strong>Account details</strong>: your name, email address, password (stored only as a secure hash) and, if you verify it, your phone number.</li>
-        <li><strong>Sign-in with Google, Facebook or Microsoft</strong>: if you choose one of these, we receive your account ID with that provider, your name, email address and profile picture. We never receive your password for those services and we do not post anything on your behalf.</li>
+        <li><strong>Sign-in with Google</strong>: if you choose it, we receive your Google account ID, name, email address and profile picture. We never receive your Google password and we do not act on your behalf.</li>
         <li><strong>Profile information</strong>: photo, languages, the services and prices you offer, portfolio photos and your area (the outward part of your postcode).</li>
         <li><strong>Orders</strong>: job descriptions, photos, addresses or postcodes, dates, and the responses from masters.</li>
         <li><strong>Messages</strong>: order chat messages, contact details you choose to share with the other party, and messages to our support chat.</li>
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
         <li><strong>Other users</strong>: your public profile, ratings and the order details needed to do the job. Your contact details are shared only when you choose to share them.</li>
         <li><strong>Cloudflare</strong>: delivers and protects our website traffic.</li>
         <li><strong>Resend</strong>: delivers our service emails.</li>
-        <li><strong>Google, Facebook (Meta) or Microsoft</strong>: only if you choose to sign in with them.</li>
+        <li><strong>Google</strong>: only if you choose to sign in with Google.</li>
         <li><strong>OpenStreetMap</strong>: map images are loaded from OpenStreetMap servers, which see your IP address.</li>
         <li>Authorities, where the law requires it.</li>
       </ul>

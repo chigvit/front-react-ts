@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function DataDeletionPage() {
   return (
     <LegalPage title="Delete your account and data" updated={LEGAL_UPDATED}>
-      <p>You can ask us to delete your {SITE_NAME} account and all personal data linked to it at any time, including data we received when you signed in with Google, Facebook or Microsoft.</p>
+      <p>You can ask us to delete your {SITE_NAME} account and all personal data linked to it at any time, including data we received when you signed in with Google.</p>
 
       <h2>How to request deletion</h2>
       <ul>
@@ -27,11 +27,10 @@ export default function DataDeletionPage() {
         <li>Copies in our backups are removed within 90 days.</li>
       </ul>
 
-      <h2>Signed in with Facebook, Google or Microsoft?</h2>
+      <h2>Signed in with Google?</h2>
       <p>
         Deleting your {SITE_NAME} account removes the data we hold. You can also remove our access from the
-        provider side: on Facebook go to Settings &amp; privacy → Settings → Apps and websites; for Google
-        visit myaccount.google.com/connections; for Microsoft visit account.live.com/consent/Manage.
+        Google side at myaccount.google.com/connections.
       </p>
 
       <p>More details are in our <Link href="/privacy">Privacy Policy</Link>.</p>
