@@ -523,7 +523,7 @@ export const CreateOrderPage = () => {
                   />
                   <Input
                     label="Phone"
-                    placeholder="+447586983899"
+                    placeholder="e.g. +447911123456"
                     error={guestForm.formState.errors.phone?.message}
                     {...guestForm.register('phone')}
                   />

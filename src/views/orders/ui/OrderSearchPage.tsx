@@ -15,6 +15,7 @@ import { Input } from '@/shared/ui/Input'
 import { Button } from '@/shared/ui/Button'
 import { OrderChat } from '@/widgets/order-chat/ui/OrderChat'
 import { guestFlowErrorMessage } from '@/shared/lib/authErrors'
+import { GoogleSignInButton } from '@/features/auth/google'
 
 const guestSchema = z.object({
   firstName: z.string().min(2, 'Minimum 2 characters'),
@@ -177,6 +178,11 @@ export const OrderSearchPage = () => {
     } finally {
       setIsAuthPending(false)
     }
+  }
+
+  const handleGoogleSuccess = () => {
+    if (pendingResponse) respondMutation.mutate(pendingResponse)
+    closeAuthFlow()
   }
 
   const handleLoginSubmit = async () => {
@@ -437,6 +443,12 @@ export const OrderSearchPage = () => {
                             </div>
                           ) : (
                             <div className="flex flex-col gap-3">
+                              <GoogleSignInButton onSuccess={handleGoogleSuccess} />
+                              <div className="flex items-center gap-3 text-xs text-gray-400">
+                                <span className="h-px flex-1 bg-gray-200" />
+                                or
+                                <span className="h-px flex-1 bg-gray-200" />
+                              </div>
                               <div className="flex rounded-lg border border-gray-200 overflow-hidden">
                                 <button
                                   type="button"
@@ -461,7 +473,7 @@ export const OrderSearchPage = () => {
                                     <Input label="Last Name" error={guestForm.formState.errors.lastName?.message} {...guestForm.register('lastName')} />
                                   </div>
                                   <Input label="Email" type="email" placeholder="your@email.com" error={guestForm.formState.errors.email?.message} {...guestForm.register('email')} />
-                                  <Input label="Phone" placeholder="+447586983899" error={guestForm.formState.errors.phone?.message} {...guestForm.register('phone')} />
+                                  <Input label="Phone" placeholder="e.g. +447911123456" error={guestForm.formState.errors.phone?.message} {...guestForm.register('phone')} />
                                   {authError && <p className="text-sm text-red-500">{authError}</p>}
                                   <div className="flex gap-2">
                                     <Button onClick={handleGuestSubmit} loading={isAuthPending} className="flex-1">Next →</Button>

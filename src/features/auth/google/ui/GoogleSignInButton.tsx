@@ -11,14 +11,23 @@ const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
 
 interface GoogleSignInButtonProps {
   redirectTo?: string
+  /** Called after sign-in instead of navigating to redirectTo. */
+  onSuccess?: () => void
 }
 
-export const GoogleSignInButton = ({ redirectTo = '/' }: GoogleSignInButtonProps) => {
+export const GoogleSignInButton = ({ redirectTo = '/', onSuccess }: GoogleSignInButtonProps) => {
   const router = useRouter()
   const { setAuth } = useAuthStore()
   const buttonRef = useRef<HTMLDivElement>(null)
   const [scriptLoaded, setScriptLoaded] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Google keeps the callback from initialize(); read the latest props through refs.
+  const onSuccessRef = useRef(onSuccess)
+  const redirectRef = useRef(redirectTo)
+  useEffect(() => {
+    onSuccessRef.current = onSuccess
+    redirectRef.current = redirectTo
+  })
 
   useEffect(() => {
     if (!scriptLoaded || !GOOGLE_CLIENT_ID || !buttonRef.current) return
@@ -32,7 +41,8 @@ export const GoogleSignInButton = ({ redirectTo = '/' }: GoogleSignInButtonProps
         try {
           const authData = await userApi.oauthLogin('google', response.credential)
           await saveSession(authData, setAuth)
-          router.push(safeRedirect(redirectTo))
+          if (onSuccessRef.current) onSuccessRef.current()
+          else router.push(safeRedirect(redirectRef.current))
         } catch (err) {
           setError(socialErrorMessage(err))
         }
@@ -53,7 +63,7 @@ export const GoogleSignInButton = ({ redirectTo = '/' }: GoogleSignInButtonProps
       <Script
         src="https://accounts.google.com/gsi/client"
         strategy="afterInteractive"
-        onLoad={() => setScriptLoaded(true)}
+        onReady={() => setScriptLoaded(true)}
       />
       <div ref={buttonRef} className="flex w-full justify-center" />
       {error && <p className="text-sm text-red-600">{error}</p>}
